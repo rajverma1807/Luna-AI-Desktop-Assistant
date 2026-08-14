@@ -1,0 +1,57 @@
+{
+  "name": "luna-ai",
+  "version": "2.0.0",
+  "description": "Luna AI Desktop Assistant",
+  "main": "main.js",
+  "author": "Raj",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "pack": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.raj.luna",
+    "productName": "Luna AI",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "keywords": [
+    "AI",
+    "Electron",
+    "Desktop Assistant",
+    "Ollama",
+    "Qwen"
+  ],
+  "devDependencies": {
+    "electron": "^43.0.0",
+    "electron-builder": "^26.15.3"
+  },
+  "dependencies": {
+    "axios": "^1.18.1",
+    "mammoth": "^1.5.1",
+    "marked": "^18.0.5",
+    "pdf-parse": "^1.1.1",
+    "pdfkit": "^0.13.0",
+    "prismjs": "^1.29.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "screenshot-desktop": "^1.15.4"
+  }
+}

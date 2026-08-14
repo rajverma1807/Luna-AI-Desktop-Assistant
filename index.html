@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luna AI</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="welcome">
+        <div class="box">
+            <h1>🌙 Luna AI</h1>
+            <p>Privacy First Local AI Assistant</p>
+            <button onclick="startApp()">Launch Luna</button>
+        </div>
+    </div>
+
+    <div id="setup">
+        <div class="box">
+            <h1>⚙ Initial Setup</h1>
+            <p>Personalize your assistant</p>
+            <input id="userName" placeholder="Your Name" />
+            <br /><br />
+            <input id="assistantName" value="Luna" placeholder="Assistant Name" />
+            <br /><br />
+            <select id="language">
+                <option>English</option>
+                <option>Hindi</option>
+            </select>
+            <br /><br />
+            <button onclick="saveSetup()">Continue →</button>
+        </div>
+    </div>
+
+    <div id="chat">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <button class="icon-button sidebar-collapse" id="sidebarToggle" title="Toggle sidebar">☰</button>
+                <div class="brand">
+                    <span class="brand-mark">🌙</span>
+                    <span class="brand-text">Luna</span>
+                </div>
+            </div>
+
+            <button class="sidebar-action primary" onclick="newChat()">💬 <span class="sidebar-label">New Chat</span></button>
+            <button class="sidebar-action" onclick="ipcRenderer.send('open-notepad')">📝 <span class="sidebar-label">Notes</span></button>
+            <button class="sidebar-action" onclick="ipcRenderer.send('open-files')">📁 <span class="sidebar-label">Files</span></button>
+            <button class="sidebar-action" onclick="showPrivacy()">🔒 <span class="sidebar-label">Privacy</span></button>
+            <button class="sidebar-action" onclick="toggleTheme()">🌗 <span class="sidebar-label">Theme</span></button>
+            <button class="sidebar-action" onclick="aboutLuna()">⚙ <span class="sidebar-label">About</span></button>
+
+            <div class="sidebar-panel">
+                <div class="sidebar-panel-title">Chat History</div>
+                <div class="history-search-wrap">
+                    <input id="historySearch" class="history-search" type="search" placeholder="Search chats" />
+                </div>
+                <div id="chatHistoryList" class="history-list"></div>
+            </div>
+
+            <div class="status-card">
+                <div class="status-row"><span class="status-dot"></span><span>AI Online</span></div>
+                <div class="status-meta">Model <strong>Qwen2.5</strong></div>
+                <div class="status-meta">Mode <strong>Offline</strong></div>
+            </div>
+        </aside>
+
+        <div class="app-shell">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-button" id="mobileSidebarToggle" title="Open menu">☰</button>
+                    <div class="logo-pill"><span class="brand-mark">🌙</span> Luna</div>
+                    <div class="header-chip">Model: <strong id="currentModel">Qwen2.5</strong></div>
+                    <div class="header-chip status-online">Online</div>
+                    <div class="header-chip">Mode: <strong>Local</strong></div>
+                </div>
+                <div class="topbar-right">
+                    <button class="icon-button" title="Refresh">⟳</button>
+                    <button class="icon-button" title="Settings">⚙</button>
+                </div>
+            </header>
+
+            <main class="main">
+                <section class="messages" id="messages" aria-label="Chat messages"></section>
+
+                <section class="composer-wrap">
+                    <div class="upload-preview" id="uploadPreview">
+                        <div class="upload-placeholder">
+                            <span>📎</span>
+                            <span>Drop files here</span>
+                        </div>
+                    </div>
+
+                    <div class="composer">
+                        <div class="composer-toolbar">
+                            <label class="icon-button" for="fileInput" title="Upload files">📎</label>
+                            <input id="fileInput" type="file" accept=".pdf,.doc,.docx,.txt,image/*" hidden />
+                            <button class="icon-button" id="voiceBtn" title="Voice input">🎤</button>
+                            <button class="icon-button" id="sendBtn" title="Send message">➤</button>
+                        </div>
+
+                        <div class="composer-input-shell">
+                            <textarea id="msg" rows="1" placeholder="Ask Luna anything..."></textarea>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
